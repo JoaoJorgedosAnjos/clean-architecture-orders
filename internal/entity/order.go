@@ -2,7 +2,6 @@ package entity
 
 import "errors"
 
-// Order representa a nossa entidade principal de negócio
 type Order struct {
 	ID         string
 	Price      float64
@@ -10,7 +9,6 @@ type Order struct {
 	FinalPrice float64
 }
 
-// NewOrder é a função construtora que garante que a entidade nasça válida
 func NewOrder(id string, price float64, tax float64) (*Order, error) {
 	order := &Order{
 		ID:    id,
@@ -28,7 +26,6 @@ func NewOrder(id string, price float64, tax float64) (*Order, error) {
 	return order, nil
 }
 
-// IsValid centraliza as regras de validação da entidade
 func (o *Order) IsValid() error {
 	if o.ID == "" {
 		return errors.New("id is required")
@@ -42,7 +39,6 @@ func (o *Order) IsValid() error {
 	return nil
 }
 
-// CalculateFinalPrice aplica a regra de negócio do preço final
 func (o *Order) CalculateFinalPrice() {
 	o.FinalPrice = o.Price + o.Tax
 }
